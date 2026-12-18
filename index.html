@@ -113,6 +113,25 @@
             <div class="hero-overlay"></div>
             <div class="container hero-wrapper">
                 <div class="hero-text">
+                    <aside id="aviso-recesso-2026" aria-label="Aviso de atendimento" hidden
+                        style="margin:0 0 1rem;padding:.75rem 1rem;border-inline-start:4px solid #8bc7a6;border-radius:.25rem;background:#f1f8f4;color:#17392a;font-size:.95rem;line-height:1.5;text-align:start">
+                        <strong>Recesso de fim de ano:</strong> atendemos até <time datetime="2026-12-22">22/12</time> e retornamos em <time datetime="2027-01-04">04/01</time>.
+                    </aside>
+                    <script>
+(function () {
+    var aviso = document.getElementById('aviso-recesso-2026');
+    var retorno = Date.parse('2027-01-04T00:00:00-03:00');
+    function atualizar() {
+        var restante = retorno - Date.now();
+        aviso.hidden = restante <= 0;
+        if (restante > 0) window.setTimeout(atualizar, restante);
+    }
+    atualizar();
+    window.addEventListener('pageshow', function () {
+        if (Date.now() >= retorno) aviso.hidden = true;
+    });
+}());
+                    </script>
                     <span class="hero-tag">TORNEARIA MECÂNICA EM SABARÁ · FREIOS A AR</span>
                     <h1>Tornearia mecânica para freios e linha pesada</h1>
                     <p>Há mais de 35 anos, recuperamos, fabricamos e usinamos peças para freios, caminhões e carretas em Sabará e região.</p>
